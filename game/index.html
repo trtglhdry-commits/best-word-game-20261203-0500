@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wordbrew — Anagram Alchemy</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Ctext%20y='.9em'%20font-size='90'%3E⚗️%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">⚗️ WORDBREW <span>Anagram Alchemy</span></div>
+    <div class="topstats">
+      <div class="stat">SCORE <b id="hud-score">0</b></div>
+      <div class="stat">LEVEL <b id="hud-level">1</b></div>
+      <div class="stat">BEST <b id="hud-best">0</b></div>
+      <button id="btn-mute" class="mini-btn" title="Sound on/off">🔊</button>
+    </div>
+  </header>
+
+  <!-- ============ START / HOW TO PLAY ============ -->
+  <section id="screen-start" class="screen">
+    <div class="hero">
+      <div class="cauldron-art" aria-hidden="true">
+        <div class="bubbles"><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="pot">⚗️</div>
+      </div>
+      <h1>WORDBREW</h1>
+      <p class="tagline">Anagram Alchemy — brew real words from a bubbling cauldron of letters.</p>
+    </div>
+    <div class="howto">
+      <h2>HOW TO PLAY</h2>
+      <ol>
+        <li><b>Pick letters</b> — click tiles (or type A–Z) to spell a word of 3+ letters.</li>
+        <li><b>BREW it</b> — a real word bubbles into the potion and scores points. Longer words brew stronger potions.</li>
+        <li><b>Chain words</b> — start your next word with a letter from the last one to grow a <b>COMBO ×2, ×3…</b>.</li>
+        <li><b>Level up</b> — brew <b>5 words</b> before the sand timer runs out to earn a fresh cauldron of letters.</li>
+        <li><b>Wild star ★</b> — once per level it stands in for ANY missing letter. Spend it wisely.</li>
+      </ol>
+      <p class="controls">CONTROLS — Mouse: click tiles &amp; buttons &nbsp;·&nbsp; Keyboard: type letters, <b>Enter</b> brews, <b>Backspace</b> clears one tile, <b>Space</b> shuffles</p>
+      <p class="twist">THE TWIST — every word you brew changes the potion: its colour, its bubbles and its power. A word that shares a letter with the last brew keeps the chain alive — break the chain and the potion cools.</p>
+    </div>
+    <button id="btn-play" class="big-btn">▶ &nbsp;START BREWING</button>
+    <p class="footnote">A complete word game, start to finish — no install, no network, just letters and luck.</p>
+  </section>
+
+  <!-- ============ PLAY ============ -->
+  <section id="screen-play" class="screen hidden">
+    <div class="play-grid">
+      <div class="col-left">
+        <div class="cauldron-box">
+          <div class="potion" id="potion"><div class="potion-fill" id="potion-fill"></div><div class="potion-bubbles"><i></i><i></i><i></i><i></i></div><span class="potion-label" id="potion-label">EMPTY CAULDRON</span></div>
+          <div class="level-goal">BREW <b id="goal-done">0</b> / <b id="goal-need">5</b> WORDS TO LEVEL UP</div>
+          <div class="timer-wrap"><div class="timer-bar" id="timer-bar"></div><span id="timer-text">⏳ 90s</span></div>
+        </div>
+        <div class="found-box">
+          <h3>BREWED WORDS</h3>
+          <ul id="found-list"></ul>
+          <p id="found-empty" class="muted">No words brewed yet — your potion awaits.</p>
+        </div>
+      </div>
+      <div class="col-right">
+        <div class="combo-line"><span id="combo-badge" class="combo-badge">COMBO ×1</span><span id="streak-text" class="muted">Streak 0</span><span id="chain-hint" class="chain-hint"></span></div>
+        <div id="tray" class="tray" aria-label="Your word"></div>
+        <div id="rack" class="rack" aria-label="Letter tiles"></div>
+        <div class="actions">
+          <button id="btn-brew" class="action-btn brew">⚗️ BREW WORD</button>
+          <button id="btn-shuffle" class="action-btn">🔀 SHUFFLE</button>
+          <button id="btn-clear" class="action-btn">⌫ CLEAR</button>
+          <button id="btn-hint" class="action-btn">💡 HINT <span id="hint-count">(3)</span></button>
+        </div>
+        <div id="feedback" class="feedback">Pick letters to spell a word…</div>
+        <div id="float-layer" class="float-layer"></div>
+        <p class="tip">TIP: words of 5+ letters are <b>rare ingredients</b> — double points. Chain a shared letter for a combo.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ROUND END ============ -->
+  <section id="screen-end" class="screen hidden">
+    <div class="end-card">
+      <div class="end-emoji">🏆</div>
+      <h2 id="end-title">THE POTION IS COMPLETE!</h2>
+      <p id="end-sub" class="tagline">You brewed a master potion.</p>
+      <div class="end-stats">
+        <div class="end-stat"><span>FINAL SCORE</span><b id="end-score">0</b></div>
+        <div class="end-stat"><span>LEVEL REACHED</span><b id="end-level">1</b></div>
+        <div class="end-stat"><span>WORDS BREWED</span><b id="end-words">0</b></div>
+        <div class="end-stat"><span>BEST WORD</span><b id="end-bestword">—</b></div>
+        <div class="end-stat"><span>BEST COMBO</span><b id="end-combo">×1</b></div>
+      </div>
+      <div class="end-words"><h3>YOUR BREWS</h3><p id="end-list" class="muted">—</p></div>
+      <button id="btn-again" class="big-btn">↻ &nbsp;BREW AGAIN</button>
+      <p class="footnote">Press Enter to play again · your best score is saved on this device.</p>
+    </div>
+  </section>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
